@@ -253,7 +253,15 @@ function openPlayer(D) {
     const p = vid.play();
     if (p) p.catch(() => player.classList.remove('loading'));
   } else {
-    const m = document.createElement('p'); m.textContent = 'Video file not added yet (videos/' + v.file.split('/').pop() + ')'; ig.appendChild(m);
+    if (v.instagram) {
+      /* no MP4 yet: play the reel inside this page through Instagram's own embedded player */
+      const f = document.createElement('iframe');
+      f.src = 'https://www.instagram.com/reel/' + v.instagram + '/embed/';
+      f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = v.category;
+      f.setAttribute('scrolling', 'no'); ig.appendChild(f);
+    } else {
+      const m = document.createElement('p'); m.textContent = 'Video file not added yet (' + v.file + ')'; ig.appendChild(m);
+    }
   }
   box.style.transition = 'none'; box.style.transform = fromCard(); box.style.opacity = .4;
   box.getBoundingClientRect();
