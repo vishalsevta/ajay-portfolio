@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<title>Ajay Singh | Video Editor Portfolio</title>
+<meta name="claude:search" content="Video editor portfolio with an animated PORTFOLIO title intro, a 3D cartoon editor character, experience and tool highlights with sound effects, and a swipeable 3D carousel of video reels that open full screen. Dark blue theme, works on phone and desktop.">
+<link rel="preload" href="fonts/league.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<button id="enter" type="button">
+  <span class="enter-ring"></span>
+  <span class="enter-t">Tap to open</span>
+  <span class="enter-s">Sound on 🔊</span>
+</button>
+
+<button id="mute" type="button" aria-label="Sound on or off" aria-pressed="false">🔊</button>
+
+<main>
+  <section id="hero">
+    <div id="stage">
+      <svg id="title" role="img" aria-label="Ajay Singh"></svg>
+    </div>
+    <canvas id="c-hero" role="img" aria-label="3D cartoon video editor character"></canvas>
+    <div class="shade"></div>
+    <p id="hint">Tap the character</p>
+
+    <div class="intro-name">
+      <p class="hi">Hi I am</p>
+      <svg id="name" role="img" aria-label="Video Editor"></svg>
+      
+    </div>
+
+    <div class="exp">
+      <div><b data-count="2" data-suffix="+">0+</b><small>years</small></div>
+      <span>Experience</span>
+    </div>
+
+    <ul class="skills">
+      <li style="--c:#3b5bff">Premiere Pro</li>
+      <li style="--c:#22d3ff">After Effects</li>
+      <li style="--c:#ff3326">Video Editing</li>
+      <li style="--c:#b6ff1f">AI-Powered Editing</li>
+    </ul>
+    <a class="scroll" href="#work">See my work ↓</a>
+  </section>
+
+  <section id="about" class="reveal">
+    <h2>Editing Tools</h2>
+    <div class="tools">
+      <div class="tool" style="--c:#8f7bff"><i>Pr</i><span>Adobe Premiere Pro</span></div>
+      <div class="tool" style="--c:#b69cff"><i>Ae</i><span>Adobe After Effects</span></div>
+    </div>
+    <ul class="stats">
+      <li><b data-count="2" data-suffix="+">0+</b><span>Years experience</span></li>
+      <li><b data-count="2">0</b><span>Editing tools</span></li>
+      <li><b data-count="5" id="n-videos">0</b><span>Featured videos</span></li>
+    </ul>
+  </section>
+
+  <section id="work" class="reveal">
+    <h2>My Work</h2>
+    <div id="rows"></div>
+    <p class="help">Swipe to browse · Tap to play full screen</p>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>Let's Work Together</h2>
+    <p class="sub">Need reels that stop the scroll? Message me.</p>
+    <div id="contact-links"></div>
+  </section>
+
+  <footer>© 2026 Ajay Singh</footer>
+</main>
+
+<div id="player" hidden role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="p-bg"></div>
+  <div class="p-box">
+    <video id="vid" playsinline webkit-playsinline controls preload="none" controlslist="nodownload"></video>
+    <div id="ig"></div>
+    <div class="spin"></div>
+  </div>
+  <button type="button" id="back">‹ Back</button>
+  <p id="p-cat"></p>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/sound.js"></script>
+<script src="assets/three.min.js"></script>
+<script src="assets/character.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
